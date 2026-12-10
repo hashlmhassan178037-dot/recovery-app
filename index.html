@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بداية جديدة | رحلة التعافي والتحفيز</title>
+    <!-- استيراد خط عربي عصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* قسم العداد التلقائي */
+        .timer-section {
+            text-align: center;
+        }
+
+        .timer-title {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .time-box {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .time-box label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* شريط التقدم نحو الهدف القادم */
+        .progress-container {
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background-color: #0f172a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* الأزرار */
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-panic {
+            background-color: var(--accent);
+            color: #0f172a;
+        }
+
+        .btn-panic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-reset {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .btn-reset:hover {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        /* قسم التحفيز اليومي */
+        .quote-card {
+            border-right: 5px solid var(--primary);
+            position: relative;
+        }
+
+        .quote-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        /* المهام اليومية البديلة */
+        .habits-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .habit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .habit-item:hover {
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .habit-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .habit-item.completed span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* نافذة الطوارئ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid var(--accent);
+        }
+
+        .modal-content h2 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 600px) {
+            .timer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .time-box span {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>بداية جديدة 🛡️</h1>
+            <p>استعد السيطرة على وقتك، طاقتك، وحياتك</p>
+        </header>
+
+        <!-- بطاقة العداد المستمر -->
+        <div class="card timer-section">
+            <div class="timer-title">مدة التزامك المستمرة حتى الآن:</div>
+            <div class="timer-grid">
+                <div class="time-box">
+                    <span id="days">0</span>
+                    <label>يوم</label>
+                </div>
+                <div class="time-box">
+                    <span id="hours">0</span>
+                    <label>ساعة</label>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">0</span>
+                    <label>دقيقة</label>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">0</span>
+                    <label>ثانية</label>
+                </div>
+            </div>
+
+            <!-- شريط الهدف -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span id="milestone-name">الهدف القادم: 7 أيام</span>
+                    <span id="milestone-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn-panic" onclick="openEmergency()">🚨 أشعر برغبة الآن (زر الطوارئ)</button>
+                <button class="btn-reset" onclick="resetTimer()">إعادة ضبط العداد</button>
+            </div>
+        </div>
+
+        <!-- بطاقة التحفيز اليومي التلقائي -->
+        <div class="card quote-card">
+            <span class="quote-badge">رسالة اليوم التحفيزية ✨</span>
+            <p class="quote-text" id="daily-quote">جاري تحميل رسالة اليوم...</p>
+            <small style="color: var(--text-muted);" id="today-date"></small>
+        </div>
+
+        <!-- بطاقة العادات البديلة اليومية -->
+        <div class="card">
+            <h3 style="margin-bottom: 5px;">عادات بديلة لملء يومك 💪</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">تتجدد هذه القائمة تلقائياً كل يوم جديد</p>
+            <ul class="habits-list" id="habits-list">
+                <!-- يتم توليدها بواسطة الجافاسكريبت -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- نافذة الطوارئ المنبثقة -->
+    <div class="modal" id="emergency-modal">
+        <div class="modal-content">
+            <h2>توقف لثوانٍ وتنفس بعمق! 🌬️</h2>
+            <p id="emergency-tip">
+                الرغبة هي مجرد موجة مؤقتة تستمر لبضع دقائق ثم تختفي. لا تستبدل هدفك الكبير بلحظة عابرة ستندم عليها بعدها. قم الآن من مكانك، اغسل وجهك بماء بارد، أو اخرج للمشي فوراً!
+            </p>
+            <button class="btn-panic" onclick="closeEmergency()">أنا أقوى من هذه اللحظة (إغلاق)</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. قاعدة بيانات الرسائل التحفيزية (تتغير تلقائياً حسب يوم السنة)
+        const quotes = [
+            "الألم الناتج عن الانضباط أهون بكثير من الألم الناتج عن الندم.",
+            "كل يوم تصمد فيه، أنت تعيد برمجة عقلك وتستعيد قوتك الحقيقية.",
+            "لا تبحث عن الراحة المؤقتة التي تسرق منك طاقتك وثقتك بنفسك.",
+            "أنت لست ضعيفاً، أنت فقط في مرحلة بناء نسخة أقوى وأكثر تحكماً من ذاتك.",
+            "الفراغ هو العدو الأول؛ اشغل وقتك بما يبني مستقبلك اليوم.",
+            "تذكر دائماً: الشعور بالفخر بعد الانتصار على الرغبة لا يُقدر بثمن.",
+            "التغيير الحقيقي يبدأ عندما تقرر أنك تستحق حياة أنقى وأفضل.",
+            "لا تسمح لعادة عابرة أن تتحكم في مزاجك وإنتاجيتك طوال اليوم.",
+            "النجاح هو مجموع انتصارات صغيرة تكررها كل يوم دون استسلام.",
+            "عقلك يستحق الهدوء والصفاء، امنحه الفرصة ليتعافى."
+        ];
+
+        // نصائح زر الطوارئ
+        const emergencyTips = [
+            "اترك الهاتف أو الكمبيوتر فوراً! اذهب واشرب كوباً كبيراً من الماء البارد وخذ 10 أنفاس عميقة.",
+            "قم بأداء 20 تمرين ضغط (Push-ups) الآن! حول هذه الطاقة الجسدية إلى نشاط رياضي فوراً.",
+            "اخرج من غرفتك واجلس مع العائلة أو اخرج للمشي في الهواء الطلق لمدة 10 دقائق.",
+            "تذكر شعورك بعد الانتكاسة في المرات السابقة.. هل يستحق الأمر أن تخسر تقدمك الحالي؟ بالتأكيد لا!"
+        ];
+
+        // قائمة العادات اليومية
+        const dailyHabits = [
+            "ممارسة الرياضة أو المشي لمدة 20 دقيقة",
+            "ترك الهاتف خارج غرفة النوم قبل النوم بساعة",
+            "قراءة 10 صفحات من كتاب مفيد أو تعلم مهارة جديدة",
+            "شرب 2 لتر من الماء على مدار اليوم",
+            "تجنب الجلوس وحيداً في أوقات الفراغ"
+        ];
+
+        // 2. إدارة العداد التلقائي والحفظ في المتصفح
+        let startTime = localStorage.getItem('recoveryStartTime');
+        if (!startTime) {
+            startTime = Date.now();
+            localStorage.setItem('recoveryStartTime', startTime);
+        }
+
+        function updateTimer() {
+            const now = Date.now();
+            const diff = now - parseInt(startTime);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+
+            updateMilestone(days, hours);
+        }
+
+        // تحديث شريط الأهداف تلقائياً بناءً على الأيام
+        function updateMilestone(days, hours) {
+            const milestones = [3, 7, 14, 30, 60, 90, 180, 365];
+            let nextMilestone = milestones.find(m => m > days) || 365;
+            
+            const totalHoursPassed = (days * 24) + hours;
+            const targetHours = nextMilestone * 24;
+            const percentage = Math.min(100, Math.floor((totalHoursPassed / targetHours) * 100));
+
+            document.getElementById('milestone-name').innerText = `الهدف القادم: ${nextMilestone} يوم`;
+            document.getElementById('milestone-percent').innerText = `${percentage}%`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+        }
+
+        function resetTimer() {
+            if (confirm("هل أنت متأكد من إعادة ضبط العداد؟ لا تيأس، التعثر جزء من طريق التعافي، ابدأ من جديد بقوة!")) {
+                startTime = Date.now();
+                localStorage.setItem('recoveryStartTime', startTime);
+                updateTimer();
+            }
+        }
+
+        // 3. التحديث التلقائي اليومي للرسائل والعادات
+        function checkDailyUpdates() {
+            const today = new Date();
+            const dateString = today.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('today-date').innerText = dateString;
+
+            // اختيار رسالة بناءً على رقم اليوم في السنة لضمان تغيرها تلقائياً كل 24 ساعة
+            const startOfYear = new Date(today.getFullYear(), 0, 0);
+            const diff = today - startOfYear;
+            const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            const quoteIndex = dayOfYear % quotes.length;
+            document.getElementById('daily-quote').innerText = `"${quotes[quoteIndex]}"`;
+
+            // التحقق من تصفير المهام اليومية إذا بدأ يوم جديد
+            const savedDate = localStorage.getItem('lastHabitDate');
+            const currentDayKey = today.toDateString();
+
+            if (savedDate !== currentDayKey) {
+                localStorage.setItem('lastHabitDate', currentDayKey);
+                localStorage.setItem('completedHabits', JSON.stringify([]));
+            }
+
+            renderHabits();
+        }
+
+        // عرض العادات وحفظ حالة إنجازها
+        function renderHabits() {
+            const list = document.getElementById('habits-list');
+            const completed = JSON.parse(localStorage.getItem('completedHabits')) || [];
+            list.innerHTML = '';
+
+            dailyHabits.forEach((habit, index) => {
+                const isDone = completed.includes(index);
+                const li = document.createElement('li');
+                li.className = `habit-item ${isDone ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleHabit(${index})">
+                    <span>${habit}</span>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function toggleHabit(index) {
+            let completed = JSON.parse(localStorage.getItem('completedHabits')) || [];
+            if (completed.includes(index)) {
+                completed = completed.filter(i => i !== index);
+            } else {
+                completed.push(index);
+            }
+            localStorage.setItem('completedHabits', JSON.stringify(completed));
+            renderHabits();
+        }
+
+        // نافذة الطوارئ
+        function openEmergency() {
+            const randomTip = emergencyTips[Math.floor(Math.random() * emergencyTips.length)];
+            document.getElementById('emergency-tip').innerText = randomTip;
+            document.getElementById('emergency-modal').style.display = 'flex';
+        }
+
+        function closeEmergency() {
+            document.getElementById('emergency-modal').style.display = 'none';
+        }
+
+        // تشغيل التحديث التلقائي كل ثانية للعداد، وكل دقيقة للتحقق من اليوم الجديد
+        updateTimer();
+        checkDailyUpdates();
+        setInterval(updateTimer, 1000);
+        setInterval(checkDailyUpdates, 60000);
+    </script>
+</body>
+</html>
